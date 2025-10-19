@@ -1,0 +1,13 @@
+1) https://ai2.appinventor.mit.edu → New Project (RoboCtrl)
+2) Adicione: BluetoothClient, ListPicker("Conectar"), LabelStatus,
+   SliderVel(0..100=60), Buttons (Frente/Ré/Esq/Dir/STOP/Beep),
+   CanvasJoystick, ClockSend(100ms=false), ClockKeepAlive(300ms=true),
+   PlayerClick (click.wav), PlayerBeep (beep.wav), TinyDB.
+3) Blocos:
+   BeforePicking -> Elements = BluetoothClient.AddressesAndNames
+   AfterPicking  -> if Connect(Selection) set LabelStatus="Conectado a …"
+   Procedure Send(cmd) -> BluetoothClient.SendText(cmd & "\n")
+   Botões -> Send("MOVE:FWD:" & SliderVel.Value) ... STOP -> Send("STOP")
+   KeepAlive.Timer -> if IsConnected then Send("STATUS?")
+   Joystick.Drag -> envia comandos contínuos (máx. 10 Hz); TouchUp -> STOP
+4) Build → Android App (.apk) → instalar no celular.

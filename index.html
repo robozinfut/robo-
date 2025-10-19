@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RoboCtrl — PWA BLE</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="logo.svg" class="logo"/><h1>RoboCtrl</h1></div>
+    <div class="actions">
+      <button id="btnInstall" hidden>📲 Instalar</button>
+      <span id="status" class="badge">Desconectado</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Controle BLE (demo)</h2>
+      <p>Para HC-06 use o <b>APK do App Inventor</b>. Aqui é apenas BLE (ESP32).</p>
+      <div class="row">
+        <button id="btnConnect" class="btn primary">Procurar & Conectar</button>
+        <button id="btnDisconnect" class="btn" disabled>Desconectar</button>
+        <span>Dispositivo: <b id="devName">—</b></span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Joystick</h3>
+        <div id="joy" class="joy"><div class="stick"></div></div>
+        <div class="row">
+          <label for="spd">Velocidade</label>
+          <input id="spd" type="range" min="0" max="100" value="60" />
+          <span id="spdVal">60%</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Comandos</h3>
+        <div class="btns">
+          <button id="bF"  class="btn round">⬆</button>
+          <button id="bL"  class="btn round">⬅</button>
+          <button id="bR"  class="btn round">➡</button>
+          <button id="bB"  class="btn round">⬇</button>
+          <button id="bS"  class="btn round danger">■</button>
+          <button id="bBe" class="btn round">🔔</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card"><h3>Log</h3><pre id="log" class="log"></pre></section>
+  </main>
+
+  <footer class="footer"><small>© 2025 RoboCtrl — PWA BLE Demo</small></footer>
+
+  <audio id="sndClick" src="click.wav" preload="auto"></audio>
+  <audio id="sndBeep"  src="beep.wav"  preload="auto"></audio>
+
+  <script src="ble.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // Instalação PWA
+    let deferredPrompt;
+    const btnInstall = document.getElementById('btnInstall');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferredPrompt = e; btnInstall.hidden = false;
+    });
+    btnInstall?.addEventListener('click', async () => {
+      if (!deferredPrompt) return; deferredPrompt.prompt();
+      await deferredPrompt.userChoice; deferredPrompt = null; btnInstall.hidden = true;
+    });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[ ] Emparelhei HC-06 (senha 1234/0000) no Android
+[ ] App instalado, conecta e envia MOVE/STOP
+[ ] STOP responde imediato (até 80 ms)
+[ ] Sem comando por 1 s → motores param (failsafe)
+[ ] Sentido dos motores OK (inverter pinos/ganho se preciso)
+[ ] Bateria e chave liga/desliga OK
+[ ] (PWA) Botão INSTALAR aparece e BLE conecta a ESP32
